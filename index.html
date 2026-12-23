@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="ky8x8opvxZW93TpdQmOXHI">
+<head data-page-node-id="SQ96d3GxM1o1rIQXE5KHzF">
+  <meta charset="UTF-8" data-page-node-id="ueWftXQATvP9NnMLKkmUxD">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="tv5CneX97itqUASGmVoikm">
+  <title>快穿之我是古代大明星 - 欢迎首页</title>
+  <style>
+    /* ============================================================
+       配色与字体变量（想要换主题色，只改这里即可）
+       主色：低饱和青灰 / 背景：米黄 / 点缀：暗金、朱砂印章
+       ============================================================ */
+    :root {
+      --color-primary: #5C6F70;        /* 主色：青灰 */
+      --color-primary-dark: #425455;   /* 主色深 */
+      --color-primary-light: #8CA0A0;  /* 主色浅 */
+      --color-bg: #F5EFE1;             /* 页面背景：米黄 */
+      --color-bg-soft: #EFE6D2;        /* 次级米黄 */
+      --color-card: #FCF8F0;           /* 卡片底色 */
+      --color-text: #2E3839;           /* 正文深色 */
+      --color-text-secondary: #838A85; /* 灰色小字 */
+      --color-border: #D9CFB9;         /* 描边色 */
+      --color-accent: #A98957;         /* 暗金点缀 */
+      --color-seal: #9E5C4E;           /* 朱砂印章 */
+      /* 思源宋体字体栈：优先思源宋体，没有则回退到系统宋体，离线也能用 */
+      --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-serif);
+      background-color: var(--color-bg);
+      /* 极淡的米黄纹理感（纯 CSS，无外部图片） */
+      background-image: radial-gradient(rgba(92,111,112,.045) 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 整体容器：PC 端居中，最大宽度 980px */
+    .app {
+      width: 100%;
+      max-width: 980px;
+      min-height: 100vh;
+      padding: 0 40px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- 顶部统一标识栏 ---------- */
+    .site-header {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .seal {
+      width: 34px; height: 34px;
+      background: var(--color-seal);
+      color: #FBF4E6;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 20px; line-height: 1;
+      border-radius: 3px;
+      letter-spacing: 0;
+    }
+    .brand-name { font-size: 16px; letter-spacing: 3px; color: var(--color-primary-dark); }
+    .header-tag {
+      font-size: 12px; color: var(--color-text-secondary);
+      letter-spacing: 2px; border: 1px solid var(--color-border);
+      padding: 5px 12px; border-radius: 2px;
+    }
+
+    /* ---------- 页面舞台 ---------- */
+    .stage { flex: 1; position: relative; }
+    .page { display: none; }
+    .page.active {
+      display: block;
+      /* 简单淡入过渡（用户要求克制动画） */
+      animation: pageFade .45s ease both;
+    }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .page-inner { max-width: 720px; margin: 0 auto; padding: 64px 0 72px; text-align: center; }
+
+    /* ---------- 通用文字 ---------- */
+    .main-title {
+      font-size: 46px; font-weight: 600; letter-spacing: 6px;
+      color: var(--color-primary-dark); line-height: 1.4;
+    }
+    .sub-title {
+      font-size: 18px; color: var(--color-text);
+      letter-spacing: 2px; line-height: 1.9; margin-top: 22px;
+    }
+    .note {
+      font-size: 13px; color: var(--color-text-secondary);
+      line-height: 1.8; margin-top: 18px;
+    }
+    .section-title {
+      font-size: 30px; font-weight: 600; letter-spacing: 4px;
+      color: var(--color-primary-dark);
+    }
+    /* 带菱形装饰的分隔线 */
+    .divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; margin: 32px 0;
+    }
+    .divider::before, .divider::after {
+      content: ""; width: 84px; height: 1px; background: var(--color-border);
+    }
+    .divider .diamond {
+      width: 7px; height: 7px; background: var(--color-accent);
+      transform: rotate(45deg);
+    }
+
+    /* ---------- 按钮 ---------- */
+    .btn {
+      font-family: var(--font-serif);
+      padding: 13px 34px;
+      font-size: 16px; letter-spacing: 3px;
+      background: var(--color-primary);
+      color: #FBF4E6;
+      border: 1px solid var(--color-primary);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background .25s, color .25s, border-color .25s;
+    }
+    .btn:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+    .btn-outline {
+      background: transparent; color: var(--color-primary);
+    }
+    .btn-outline:hover { background: var(--color-primary); color: #FBF4E6; }
+    .btn-group {
+      display: flex; gap: 18px; justify-content: center;
+      flex-wrap: wrap; margin-top: 40px;
+    }
+    .back-link {
+      display: inline-block; margin-top: 26px;
+      font-size: 13px; color: var(--color-text-secondary);
+      letter-spacing: 2px; text-decoration: none;
+      border-bottom: 1px solid transparent; cursor: pointer;
+      transition: color .2s, border-color .2s;
+    }
+    .back-link:hover { color: var(--color-primary); border-color: var(--color-primary); }
+
+    /* ---------- 页面2：生辰输入 ---------- */
+    .select-row {
+      display: flex; gap: 18px; justify-content: center;
+      align-items: center; margin-top: 40px; flex-wrap: wrap;
+    }
+    .select-field { display: flex; flex-direction: column; gap: 10px; }
+    .select-field label { font-size: 14px; letter-spacing: 3px; color: var(--color-primary-dark); }
+    select {
+      font-family: var(--font-serif);
+      appearance: none; -webkit-appearance: none;
+      min-width: 150px; padding: 12px 42px 12px 18px;
+      font-size: 16px; color: var(--color-text);
+      background-color: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 2px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%235C6F70' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      transition: border-color .2s;
+    }
+    select:hover, select:focus { border-color: var(--color-primary); outline: none; }
+
+    /* ---------- 页面3：人物介绍 ---------- */
+    .person-card {
+      max-width: 620px; margin: 0 auto;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      padding: 44px 48px;
+      box-shadow: 0 8px 30px rgba(92,111,112,.07);
+    }
+    .person-dynasty {
+      display: inline-block; font-size: 13px; letter-spacing: 3px;
+      color: var(--color-accent);
+      border: 1px solid var(--color-accent);
+      padding: 4px 14px; border-radius: 2px; margin-bottom: 20px;
+    }
+    .person-name {
+      font-size: 52px; font-weight: 600; letter-spacing: 10px;
+      color: var(--color-primary-dark); line-height: 1.3;
+    }
+    .person-bio {
+      font-size: 16px; line-height: 2.1; color: var(--color-text);
+      text-align: justify; margin-top: 26px;
+    }
+
+    /* ---------- 页面4：VR 视频占位 ---------- */
+    .vr-tip {
+      font-size: 14px; color: var(--color-text-secondary);
+      letter-spacing: 1px; line-height: 1.8; margin-bottom: 26px;
+    }
+    .video-frame {
+      position: relative;
+      width: 100%; max-width: 760px; margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .video-frame video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    /* 视频未放入时的占位提示层（放入可播放的 vr_video.mp4 后自动隐藏） */
+    .video-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 16px; color: var(--color-primary-light);
+      background: repeating-linear-gradient(45deg, var(--color-bg-soft), var(--color-bg-soft) 12px, #EDE3CE 12px, #EDE3CE 24px);
+    }
+    .video-placeholder p { font-size: 14px; letter-spacing: 1px; color: var(--color-text-secondary); }
+
+    /* ===== 视频全屏容器：把视频与覆盖层包在一起，全屏时一起进入 ===== */
+    .video-stage {
+      position: relative;
+      width: 100%; max-width: 760px; margin: 0 auto;
+    }
+    /* 全屏状态：容器铺满视口，视频与覆盖层同时可见（覆盖层才能浮在视频上） */
+    .video-stage:fullscreen {
+      width: 100vw; height: 100vh; max-width: none; margin: 0;
+      background: #000;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .video-stage:fullscreen .video-frame {
+      width: 100%; height: 100%; max-width: none;
+      aspect-ratio: auto; margin: 0; border: none; border-radius: 0;
+    }
+    .video-stage:fullscreen .video-frame video { object-fit: contain; }
+    /* 覆盖层：绝对定位浮在视频画面上（全屏/非全屏都生效，播完不退出全屏即可选择） */
+    .su-overlay {
+      position: absolute; inset: 0; z-index: 10;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 24px;
+      /* 底部深色渐变遮罩：保证文字可读，同时上方仍可见视频画面 */
+      background: linear-gradient(to top, rgba(28,38,38,.92) 0%, rgba(28,38,38,.55) 45%, rgba(28,38,38,0) 100%);
+    }
+    /* 全屏时底部多留空间，避开 video 原生控件 */
+    .video-stage:fullscreen .su-overlay { padding: 24px 24px 76px; }
+    .su-overlay-body { width: 100%; max-width: 700px; }
+    /* 覆盖层内复用原剧情/结尾卡片样式，仅铺满宽度并去掉上边距 */
+    .su-overlay-body .su-story, .su-overlay-body .su-ending { width: 100%; margin: 0; }
+
+    /* ===== 苏轼专属剧情分支新增样式（仅页面4使用，其他页面不受影响） ===== */
+    /* 常驻历史免责提示：灰色小字，所有进入页面4的用户均可见 */
+    .vr-disclaimer {
+      font-size: 12px; color: var(--color-text-secondary);
+      line-height: 1.8; letter-spacing: .5px; margin-bottom: 18px;
+    }
+    /* 剧情文本 / 结尾文字：米黄卡片底，克制排版 */
+    .su-story, .su-ending {
+      max-width: 760px; margin: 26px auto 0;
+      padding: 20px 24px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      font-size: 15px; line-height: 2; letter-spacing: 1px;
+      color: var(--color-text); text-align: left;
+    }
+    .su-ending { color: var(--color-primary-dark); }
+    /* 分支结束后的完整历史说明：灰色阅读字体，段落换行排版（修改文案见下方 HTML） */
+    .su-history-text { color: #6B716C; font-size: 14px; line-height: 2; letter-spacing: .5px; text-align: justify; }
+    .su-history-text p { margin-bottom: 14px; }
+    .su-history-text p:last-child { margin-bottom: 0; }
+    /* 分支区块出现时沿用页面原有的淡入过渡 */
+    .su-reveal { animation: pageFade .45s ease both; }
+    .su-choices {
+      max-width: 760px; margin: 16px auto 0;
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    }
+    .su-choice-btn {
+      flex: 1 1 300px; max-width: 360px;
+      font-size: 15px; letter-spacing: 1px; padding: 14px 18px; line-height: 1.6;
+    }
+    .su-actions { margin-top: 20px; }
+
+    /* ---------- 页面5：纪念卡 ---------- */
+    .card-wrap { display: flex; justify-content: center; }
+    .memory-card {
+      width: 100%; max-width: 440px;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      padding: 14px;
+      box-shadow: 0 10px 34px rgba(92,111,112,.1);
+      position: relative;
+    }
+    /* 卡片上半：图片占位区（把你自己的 card.png 放到同目录即可替换） */
+    .card-art {
+      width: 100%; aspect-ratio: 3 / 2;
+      background: var(--color-bg-soft);
+      border: 1px solid var(--color-border);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-art img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .card-art-placeholder {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 12px;
+      color: var(--color-primary-light); font-size: 13px; letter-spacing: 1px;
+    }
+    /* 卡片下半：预留文字展示区 */
+    .card-info { padding: 22px 14px 14px; text-align: center; position: relative; }
+    .card-top-line { font-size: 12px; letter-spacing: 3px; color: var(--color-text-secondary); }
+    .card-birth { font-size: 14px; letter-spacing: 2px; color: var(--color-primary); margin-top: 14px; }
+    .card-name {
+      font-size: 40px; font-weight: 600; letter-spacing: 8px;
+      color: var(--color-primary-dark); margin-top: 6px;
+    }
+    .card-blessing {
+      font-size: 15px; font-style: italic; letter-spacing: 2px;
+      color: var(--color-text); margin-top: 14px; line-height: 1.8;
+    }
+    .card-seal {
+      position: absolute; right: 18px; bottom: 16px;
+      width: 34px; height: 34px;
+      border: 1px solid var(--color-seal); color: var(--color-seal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; border-radius: 2px; transform: rotate(-6deg);
+    }
+
+    /* ---------- 弹窗（保存提示） ---------- */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(46,56,57,.45);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100;
+    }
+    .modal-overlay.show { display: flex; animation: pageFade .25s ease both; }
+    .modal-box {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 3px;
+      width: 360px; max-width: 88vw;
+      padding: 34px 30px; text-align: center;
+      box-shadow: 0 16px 50px rgba(46,56,57,.2);
+    }
+    .modal-box h3 {
+      font-size: 20px; letter-spacing: 4px; color: var(--color-primary-dark);
+      margin: 14px 0 12px;
+    }
+    .modal-box p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.8; }
+    .modal-box .btn { margin-top: 26px; padding: 10px 30px; }
+
+    /* ---------- 底部 ---------- */
+    .site-footer {
+      height: 56px; border-top: 1px solid var(--color-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; letter-spacing: 2px; color: var(--color-text-secondary);
+    }
+  </style>
+</head>
+<body data-page-node-id="yQvHeHxh5Nhuvwa2ZcEGYA">
+<div class="app" data-page-node-id="9cewHGDPPKNKDhFtOdH9qE">
+
+  <!-- 顶部统一标识 -->
+  <header class="site-header" data-page-node-id="MadP01ojPgk0xbF2vozKAt">
+    <div class="brand" data-page-node-id="chgW5grP5DigdGlVSN8GWG">
+      <span class="seal" data-page-node-id="UClw0GbeBIjtaQjJBAeBrZ">快</span>
+      <span class="brand-name" data-page-node-id="kRYEt7FuFBOADlzoIQtPA2">快穿之我是古代大明星</span>
+    </div>
+    <span class="header-tag" data-page-node-id="ijlcmDLuMMBjkffaXiIuTH">课程文创原型</span>
+  </header>
+
+  <main class="stage" data-page-node-id="V6g94bPp80EOIbRurICDP6">
+
+    <!-- ============ 页面1：欢迎首页 ============ -->
+    <section class="page active" id="page-home" data-page-node-id="cgi3DfbBoWgKESczpyqRsQ">
+      <div class="page-inner" data-page-node-id="OCcFFpet13mdAQZ0KvOehW">
+        <!-- 修改文案：大标题 -->
+        <h1 class="main-title" data-page-node-id="HJhCDfOZHGULiHHLdrTshf">快穿之我是古代大明星</h1>
+        <div class="divider" data-page-node-id="EW9pclA0GA5BwrKmfAqtnO"><span class="diamond" data-page-node-id="EnkFwYuMLN7zGun66oIvDQ"></span></div>
+        <!-- 修改文案：副标题 -->
+        <p class="sub-title" data-page-node-id="9ygD7MmxfLMAgr9El0kaDk">输入你的生辰暗号，开启一场跨时空的古代人生奇遇</p>
+        <!-- 修改文案：灰色小字备注 -->
+        <p class="note" data-page-node-id="6yco9ZBpl5WKWWoouil6n1">本作品为课程文创原型，生辰匹配属于创意设定，并非严谨史学考据</p>
+        <div class="btn-group" style="margin-top:52px;" data-page-node-id="7uXxcqRUEndN3kXstkbZ3K">
+          <button type="button" class="btn" onclick="go('page-birth','生辰输入页')" data-page-node-id="vJ9UI2zuahbG2mBDLDon2X">开启跨时空奇遇</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面2：生辰输入页 ============ -->
+    <section class="page" id="page-birth" data-page-node-id="ibWGdcl3Qg0nWsNGNarIEo">
+      <div class="page-inner" data-page-node-id="p8QqXOSh3A3lX3K8CnlQ1B">
+        <h2 class="section-title" data-page-node-id="fG7QrECwMEBjcu0eP5KEOT">请选择你的生辰暗号（月、日）</h2>
+        <div class="divider" data-page-node-id="uZT20WuRmbCQrxbYKtBqYG"><span class="diamond" data-page-node-id="lnjT8PNtSafmW1gGIk3u3m"></span></div>
+        <!-- 两个下拉框：选项由脚本动态生成 -->
+        <div class="select-row" data-page-node-id="dbUrc27HdheCiPkQiObOUp">
+          <div class="select-field" data-page-node-id="93XQagtlMvZPKAvCvnceXc">
+            <label for="selMonth" data-page-node-id="QvWQt5qMPH0PQ9725K05fF">月 份</label>
+            <select id="selMonth" data-page-node-id="NowyKDvRv0pb3DYi1QelKB"><option value="" data-page-node-id="ED8oP4tedaqPLWHLlTJcmE">请选择月份</option></select>
+          </div>
+          <div class="select-field" data-page-node-id="FXkPnyJ7EVyZsCKIMXLqJv">
+            <label for="selDay" data-page-node-id="ELAhdsXJ2tqG1krfGPrnn6">日 期</label>
+            <select id="selDay" data-page-node-id="xQyJqhaR7NxXdSKhH0szfD"><option value="" data-page-node-id="eEd5yId1DKriQ1s5siRASj">请选择日期</option></select>
+          </div>
+        </div>
+        <div class="btn-group" data-page-node-id="1h1XXf2GpoxkRJZXRvnjnF">
+          <button type="button" class="btn" onclick="unlock()" data-page-node-id="lOhV53K5oDJkHd103w4AUW">解锁属于你的古代人生</button>
+        </div>
+        <a class="back-link" onclick="go('page-home','欢迎首页')" data-page-node-id="JE6cHF6k1w0wZ1PSiTijAC">← 返回首页</a>
+      </div>
+    </section>
+
+    <!-- ============ 页面3：古人信息介绍页 ============ -->
+    <section class="page" id="page-person" data-page-node-id="QPXz0CTguqwnWwkvCQFHr0">
+      <div class="page-inner" data-page-node-id="34PCouMMXXsr7a18Ownq4k">
+        <div class="person-card" data-page-node-id="ISuTsPZzjWfFUv4xjDOu7Z">
+          <span class="person-dynasty" id="pDynasty" data-page-node-id="gvApjtUw3KUAVAru3MiTQc">朝代</span>
+          <div class="person-name" id="pName" data-page-node-id="FUPd6aCdHht6Wy1g1E8vZW">人物名</div>
+          <div class="divider" style="margin:24px 0;" data-page-node-id="ViHas8p9lfKgUOkehbW6nB"><span class="diamond" data-page-node-id="B6oABWVtz655Pvecqh1dLr"></span></div>
+          <p class="person-bio" id="pBio" data-page-node-id="xhPc8HdbQp9cAPnJuwiHXQ">生平简介</p>
+        </div>
+        <div class="btn-group" data-page-node-id="fuz0RSPoJrn9VijvfRagpb">
+          <button type="button" class="btn" onclick="go('page-vr','VR体验模拟页')" data-page-node-id="Sne8wnJ9qWOC51f2ckNVtU">踏入古代世界体验</button>
+          <button type="button" class="btn btn-outline" onclick="go('page-card','专属生辰纪念卡')" data-page-node-id="OGmBLOLyNXyOShtAqA8Wov">生成我的专属生辰纪念卡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 页面4：VR体验模拟页（视频占位） ============ -->
+    <section class="page" id="page-vr" data-page-node-id="KRYhP53td4W5GV7Qcb3l5M">
+      <div class="page-inner" data-page-node-id="LqRFNc2Is65iJR9vIvtGch">
+        <!-- 【新增·固定常驻】历史免责提示：所有进入页面4的用户均可见，苏轼分支开启后也保留 -->
+        <p class="vr-disclaimer" id="vrDisclaimer">⚠️交互分支仅模拟短期生活片段，人物最终命运严格依据正史记载，不可被改写。</p>
+        <!-- 修改文案：页面提示文字 -->
+        <p class="vr-tip" data-page-node-id="HmM8iOUmZEIUqH48SqfLVr">【课程原型演示：以下视频模拟VR第一人称穿越体验效果】</p>
+        <!-- 全屏容器：把视频与覆盖层包在一起，全屏时两者一起进入，覆盖层才能浮在视频上 -->
+        <div class="video-stage" id="videoStage">
+          <!-- 替换素材：把你的本地视频命名为 vr_video.mp4 放在本文件同目录即可 -->
+          <div class="video-frame" data-page-node-id="Ah8D0NEM4dQnxLeXvfXevI">
+            <video id="vrVideo" controls playsinline preload="metadata" data-page-node-id="H0ADps3TwR0l7MSFqGe0Ew">
+              <source id="vrSource" src="vr_video.mp4" type="video/mp4" data-page-node-id="yGGlC1Abu0dvtrLZG3mIka">
+              您的浏览器不支持 video 标签。
+            </video>
+            <!-- 视频未就绪时的占位层，视频成功加载后自动隐藏 -->
+            <div class="video-placeholder" id="videoPlaceholder" data-page-node-id="MPlQYGTw6d0DGEPT3gI20t">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" data-page-node-id="viufDjDGM4bhiMF5w1iHtv">
+                <rect x="4" y="10" width="48" height="36" rx="3" stroke="currentColor" stroke-width="1.5" data-page-node-id="FloX4P4I4sOIYDE3CV3ICs"/>
+                <path d="M12 38L22 26L29 33L35 27L44 38" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" data-page-node-id="Bol1ydwfsuNTyxbSEiGa4q"/>
+                <circle cx="38" cy="19" r="4" stroke="currentColor" stroke-width="1.5" data-page-node-id="V4hPaVziQJSNLBQBNDwNtK"/>
+                <path d="M24 24L24 32L31 28L24 24Z" fill="currentColor" data-page-node-id="FC9cBUDDOI4sayrA2i77VV"/>
+              </svg>
+              <p id="videoPlaceholderText" data-page-node-id="9kwCQlGBKKvjU5n4NwqtwR">视频占位：请将 vr_video.mp4 放在本文件同目录</p>
+            </div>
+          </div>
+
+          <!-- ===== 【苏轼专属覆盖层】默认隐藏，浮在视频画面上，播完不退出全屏 ===== -->
+          <!-- 覆盖层1：步骤2剧情背景 + 步骤3两个选项（前置视频播完后显示） -->
+          <div class="su-overlay" id="suOverlayStory" style="display:none;">
+            <div class="su-overlay-body">
+              <div class="su-story">
+                【剧情：乌台诗案尘埃落定，你被贬至黄州，生活拮据。当地友人向你提供两条出路。】
+              </div>
+              <div class="su-choices" style="margin-top:16px;">
+                <button type="button" class="btn su-choice-btn" onclick="playBranch('a')">选项A：谋求地方小吏，补贴家用</button>
+                <button type="button" class="btn btn-outline su-choice-btn" onclick="playBranch('b')">选项B：拒绝出仕，开垦东坡荒地躬耕自足</button>
+              </div>
+            </div>
+          </div>
+          <!-- 覆盖层2：步骤5完整历史说明 + 步骤6两个按钮（分支视频播完后显示） -->
+          <div class="su-overlay" id="suOverlayEnding" style="display:none;">
+            <div class="su-overlay-body">
+              <div class="su-ending">
+                <div class="su-history-text">
+                  <p>⚠️ 以上仅为人生片段模拟，人物最终命运严格依据正史记载，不可被改写。</p>
+                  <p>历史既定轨迹：乌台诗案后的黄州贬谪已成定局；数年后朝廷政局变动，你被召回京城，此后因新旧党争反复，辗转杭州、惠州、儋州等地，最终北归途中病逝于常州。一生起落与时代格局紧密相连，个人选择无法改变整体历史结局。</p>
+                </div>
+                <div class="btn-group su-actions">
+                  <button type="button" class="btn" onclick="replayVr()">继续浏览时代环境</button>
+                  <button type="button" class="btn btn-outline" onclick="go('page-card','专属生辰纪念卡')">生成我的专属生辰纪念卡</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ===== 苏轼覆盖层结束 ===== -->
+        </div>
+
+        <a class="back-link" onclick="go('page-person','古人信息介绍页')" data-page-node-id="ioUeuNAJgrpvfJXhlWgnQD">← 返回人物介绍</a>
+      </div>
+    </section>
+
+    <!-- ============ 页面5：专属生辰纪念卡页 ============ -->
+    <section class="page" id="page-card" data-page-node-id="CrryegCWiNU4cRcZRYLT5M">
+      <div class="page-inner" data-page-node-id="giHV4g2P7sl1qDolQYX3ws">
+        <div class="card-wrap" data-page-node-id="0Dp4doRACH1mNUPhZF506K">
+          <div class="memory-card" data-page-node-id="Lc1pb86PtIdYy9Jc8lLPOM">
+            <!-- 替换素材：把你的图片命名为 card.png 放在本文件同目录即可 -->
+            <div class="card-art" data-page-node-id="T0XUHcGKHoCxQvqMbScNio">
+              <img id="cardImg" src="card.png" alt="生辰纪念卡背景素材占位"
+                   onload="document.getElementById('cardImgPlaceholder').style.display='none'"
+                   onerror="this.style.display='none';document.getElementById('cardImgPlaceholder').style.display='flex'" data-page-node-id="iHWKz9AFYcs0zJDRcPhqnL">
+              <div class="card-art-placeholder" id="cardImgPlaceholder" style="display:none;" data-page-node-id="YUwFxSuWepTMMFGIMPnvAe">
+                <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" data-page-node-id="oNzYCp5iq3prkNsWKKsoLB">
+                  <rect x="4" y="6" width="38" height="34" rx="2" stroke="currentColor" stroke-width="1.5" data-page-node-id="At7TXv5VE1IhIlKZBRMSaN"/>
+                  <path d="M9 34L18 23L25 30L30 25L37 34" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" data-page-node-id="Fsv605WhH5reR1vk4MuPcv"/>
+                  <circle cx="32" cy="15" r="3" stroke="currentColor" stroke-width="1.5" data-page-node-id="9hfDzFcnfaxRxMJJd2GJFP"/>
+                </svg>
+                <span data-page-node-id="qHgXLwHOsNcAUMtTfT6dB2">图片占位：请放入 card.png</span>
+              </div>
+            </div>
+            <!-- 卡片预留展示：生辰 / 人名 / 寄语（内容由脚本填充） -->
+            <div class="card-info" data-page-node-id="Kmkj5pGsjWKbW7oAGLfQv5">
+              <div class="card-top-line" data-page-node-id="D66innSRe5oiiQTpgsj1HC">生辰纪念 · 快穿之我是古代大明星</div>
+              <div class="card-birth" data-page-node-id="nHQ2MAglBRkUHOyY4b9KcS">生辰 · <span id="cardBirth" data-page-node-id="J0t0hEyOtVcrH1vCmPSVay">—</span></div>
+              <div class="card-name" id="cardName" data-page-node-id="ITU0CLN37dkVmCHDhVP4Um">—</div>
+              <div class="card-blessing" id="cardBlessing" data-page-node-id="xD1MKT50KZVilSaBdv7HNf">—</div>
+              <div class="card-seal" data-page-node-id="70EAwZ30UeZxO0xoWyMmsE">印</div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-group" data-page-node-id="IfrVcck7QZ9ATH7wRofX9l">
+          <button type="button" class="btn" onclick="openModal()" data-page-node-id="OH6l7jtavWGxYHF7ARXnDb">保存纪念卡</button>
+          <button type="button" class="btn btn-outline" onclick="go('page-home','欢迎首页')" data-page-node-id="dfNq9r3Wbc0lpD25hGLKDH">返回首页</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" data-page-node-id="C40ty7HAgnR9UhkQtjgBOi">快穿之我是古代大明星 · 课程文创原型演示</footer>
+</div>
+
+<!-- 保存纪念卡提示弹窗 -->
+<div class="modal-overlay" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" data-page-node-id="cDfteB5QaLaz4BoIp69Ij6">
+  <div class="modal-box" data-page-node-id="TvAy1uEojcmhxmGwfYyPwv">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" data-page-node-id="RX6xJpejd1v3LyRl2Q3HYu">
+      <circle cx="20" cy="20" r="17" stroke="#A98957" stroke-width="1.5" data-page-node-id="qyPoH92xCi6tDiswyDTFg1"/>
+      <path d="M20 12V22" stroke="#A98957" stroke-width="2" stroke-linecap="round" data-page-node-id="HglUmzNCR1kHp7rlEnHS6f"/>
+      <circle cx="20" cy="28" r="1.2" fill="#A98957" data-page-node-id="GOfno1WOas1erCl6h67hrn"/>
+    </svg>
+    <h3 id="modalTitle" data-page-node-id="AaKVbqkVW2HyvlEFTOXnC1">提示</h3>
+    <!-- 修改文案：弹窗提示内容 -->
+    <p data-page-node-id="PAjXE5WwBajnN4HeYoQ9XS">原型演示，暂不支持实际保存图片</p>
+    <button type="button" class="btn" id="modalOk" data-page-node-id="egWArdH0KFkRtE6PbgxAeb">知道了</button>
+  </div>
+</div>
+
+<script>
+  /* ============================================================
+     一、人物数据（修改这里即可改名字、朝代、简介、寄语）
+     ============================================================ */
+  const people = {
+    sushi: {
+      name: '苏轼',
+      dynasty: '北宋',
+      bio: '苏轼（1037年—1101年），字子瞻，号东坡居士，北宋著名文学家、书法家、画家。诗词文书画皆有极高造诣，代表作有《念奴娇·赤壁怀古》《赤壁赋》等。一生宦海沉浮，却始终旷达乐观，是国人心中豁达洒脱的文人典范。',
+      blessing: '但愿人长久，千里共婵娟。'
+    },
+    liuzongyuan: {
+      name: '柳宗元',
+      dynasty: '唐',
+      bio: '柳宗元（773年—819年），字子厚，唐代杰出文学家、哲学家，"唐宋八大家"之一。与韩愈并称"韩柳"，共同倡导古文运动。代表作有《永州八记》《江雪》等。虽屡遭贬谪，仍勤政爱民，文风清峻峭拔。',
+      blessing: '孤舟蓑笠翁，独钓寒江雪。'
+    },
+    libai: {
+      name: '李白',
+      dynasty: '唐',
+      bio: '李白（701年—762年），字太白，号青莲居士，唐代伟大的浪漫主义诗人，被后人誉为"诗仙"。诗风豪放飘逸，想象瑰丽奇特，代表作有《静夜思》《将进酒》《蜀道难》等，为中国古典诗歌史上璀璨的明珠。',
+      blessing: '长风破浪会有时，直挂云帆济沧海。'
+    }
+  };
+
+  /* ============================================================
+     二、全局状态：记录用户选择的月、日与匹配到的人物
+     ============================================================ */
+  const state = { month: null, day: null, person: null };
+  const pageTitles = {
+    'page-home': '欢迎首页',
+    'page-birth': '生辰输入页',
+    'page-person': '古人信息介绍页',
+    'page-vr': 'VR体验模拟页',
+    'page-card': '专属生辰纪念卡'
+  };
+
+  /* ---------- 页面切换（带淡入过渡） ---------- */
+  function go(pageId, titleText) {
+    // 离开页面4时若仍处于全屏，先退出（避免全屏容器被隐藏后浏览器仍全屏）
+    if (pageId !== 'page-vr' && typeof exitFullscreen === 'function') { exitFullscreen(); }
+    document.querySelectorAll('.page').forEach(function (p) {
+      p.classList.remove('active');
+    });
+    document.getElementById(pageId).classList.add('active');
+    document.title = '快穿之我是古代大明星 - ' + (titleText || pageTitles[pageId] || '');
+
+    // 每次进入第4页：分流——苏轼走专属分支，柳宗元/李白保持原有逻辑
+    if (pageId === 'page-vr') { enterVRPage(); }
+    // 进入第5页时填充纪念卡内容
+    if (pageId === 'page-card') { renderCard(); }
+  }
+
+  /* ---------- 初始化两个下拉框的选项 ---------- */
+  function initSelects() {
+    const monthSel = document.getElementById('selMonth');
+    const daySel = document.getElementById('selDay');
+    for (let m = 1; m <= 12; m++) {
+      monthSel.appendChild(new Option(m + ' 月', String(m)));
+    }
+    for (let d = 1; d <= 31; d++) {
+      daySel.appendChild(new Option(d + ' 日', String(d)));
+    }
+  }
+
+  /* ============================================================
+     三、生辰匹配逻辑（写死的测试案例，无需数据库）
+     【当前设定】任意生辰一律匹配苏轼，全部进入苏轼剧情分支。
+     如需恢复原三组案例，取消下方注释、并删除 return 'sushi'; 即可：
+       6月22日 → 苏轼；3月5日 → 柳宗元；其余 → 李白
+     ============================================================ */
+  function matchPerson(month, day) {
+    // 保留参数 month/day 仅为兼容调用，当前不做判断，一律返回苏轼
+    return 'sushi';
+    // if (month === 6 && day === 22) return 'sushi';
+    // if (month === 3 && day === 5) return 'liuzongyuan';
+    // return 'libai';
+  }
+
+  /* 解锁按钮：读取选择 → 匹配人物 → 渲染介绍 → 跳转 */
+  function unlock() {
+    const m = parseInt(document.getElementById('selMonth').value, 10);
+    const d = parseInt(document.getElementById('selDay').value, 10);
+    state.month = isNaN(m) ? null : m;
+    state.day = isNaN(d) ? null : d;
+
+    const key = matchPerson(state.month, state.day);
+    state.person = key;
+
+    const p = people[key];
+    document.getElementById('pName').textContent = p.name;
+    document.getElementById('pDynasty').textContent = p.dynasty;
+    document.getElementById('pBio').textContent = p.bio;
+
+    go('page-person', '古人信息介绍页');
+  }
+
+  /* 渲染纪念卡上的生辰、人名、寄语 */
+  function renderCard() {
+    const p = people[state.person] || people.libai;
+    const birth = (state.month && state.day)
+      ? (state.month + '月' + state.day + '日')
+      : '未选择';
+    document.getElementById('cardBirth').textContent = birth;
+    document.getElementById('cardName').textContent = p.name;
+    document.getElementById('cardBlessing').textContent = p.blessing;
+  }
+
+  /* ============================================================
+     四、视频占位：视频成功加载后隐藏占位层
+     （若视频文件不存在，占位层保持显示，不影响原型演示）
+     ============================================================ */
+  function initVideo() {
+    const video = document.getElementById('vrVideo');
+    const ph = document.getElementById('videoPlaceholder');
+    if (!video || !ph) return;
+    video.addEventListener('loadeddata', function () { ph.style.display = 'none'; });
+    video.addEventListener('error', function () { ph.style.display = 'flex'; });
+    const source = document.getElementById('vrSource');
+    if (source) {
+      source.addEventListener('error', function () { ph.style.display = 'flex'; });
+    }
+  }
+
+  /* ============================================================================
+     六、【苏轼专属剧情分支】—— 仅当生辰匹配苏轼(6月22日)时触发
+     ----------------------------------------------------------------------------
+     阶段 phase：start(前置片) → choice(等待选择) → branch(分支片) → done(结束)
+                replay(继续浏览原vr_video) / none(非苏轼人物)
+     素材：su_start.mp4 → branch_a.mp4 或 branch_b.mp4 → vr_video.mp4
+     柳宗元、李白：suActive=false，仅加载原 vr_video.mp4，流程与改动前完全一致。
+     修改文案：剧情/选项/结尾文字见页面4 HTML 的"苏轼专属分支区块"。
+     ============================================================================ */
+  let suActive = false;   // 当前是否处于苏轼分支流程
+  let phase = 'none';     // 当前阶段
+
+  /* 进入页面4的统一入口：按匹配人物分流 */
+  function enterVRPage() {
+    // 每次进入先复位所有分支覆盖层（避免上次选择的残留）
+    hideSu(['suOverlayStory', 'suOverlayEnding']);
+    phase = 'none';
+
+    if (state.person === 'sushi') {
+      suActive = true;
+      phase = 'start';
+      switchVideo('su_start.mp4', true);   // 步骤1：播放前置视频，结束后自动暂停
+    } else {
+      suActive = false;                    // 柳宗元 / 李白：保持原有逻辑
+      switchVideo('vr_video.mp4', false);  // 仅加载原通用视频，不自动播放、无选择框
+    }
+  }
+
+  /* 切换视频源：src=同目录mp4文件名；autoplay=是否自动播放 */
+  function switchVideo(src, autoplay) {
+    const video = document.getElementById('vrVideo');
+    const source = document.getElementById('vrSource');
+    const ph = document.getElementById('videoPlaceholder');
+    const phText = document.getElementById('videoPlaceholderText');
+    if (!video || !source) return;
+    if (phText) { phText.textContent = '视频占位：请将 ' + src + ' 放在本文件同目录'; }
+    if (ph) { ph.style.display = 'flex'; }        // 加载中先显示占位
+    source.src = src;
+    video.load();
+    if (autoplay) {
+      const p = video.play();
+      // 若浏览器拦截自动播放，保留原生控件，用户可手动点击播放
+      if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+    }
+  }
+
+  /* 视频播放结束：按当前阶段推进（前置片→剧情选项；分支片→结尾提示）
+     苏轼分支：播完【保持全屏】，直接在视频画面上浮出覆盖层，不打断沉浸感；
+     非苏轼/replay：播完退出全屏，回到普通页面。 */
+  function onVideoEnded() {
+    const video = document.getElementById('vrVideo');
+    if (video) { video.pause(); }                // 播放完成后自动暂停
+
+    if (!suActive) {                             // 柳宗元/李白：播完退出全屏
+      exitFullscreen();
+      return;
+    }
+    if (phase === 'start') {
+      showSu('suOverlayStory');                  // 步骤2+3：剧情背景与两个选项浮在视频上（保持全屏）
+      phase = 'choice';
+    } else if (phase === 'branch') {
+      showSu('suOverlayEnding');                 // 步骤5+6：完整历史说明与两个按钮浮在视频上（保持全屏）
+      phase = 'done';
+    } else if (phase === 'replay') {
+      exitFullscreen();                          // 「继续浏览」的视频播完则退出全屏
+    }
+    // done / choice / none 阶段：视频结束不再触发分支
+  }
+
+  /* 步骤4：点击选项A或B，加载并播放对应分支短片 */
+  function playBranch(which) {
+    if (phase !== 'choice') { return; }          // 防止重复点击
+    hideSu(['suOverlayStory']);                  // 隐藏剧情+选项覆盖层，视频继续全屏播放
+    phase = 'branch';
+    switchVideo(which === 'a' ? 'branch_a.mp4' : 'branch_b.mp4', true);
+  }
+
+  /* 步骤6按钮①：继续浏览时代环境，重新播放原 vr_video.mp4 */
+  function replayVr() {
+    hideSu(['suOverlayEnding']);                 // 隐藏结尾覆盖层，视频继续全屏播放
+    phase = 'replay';
+    switchVideo('vr_video.mp4', true);
+  }
+
+  /* 分支覆盖层显示/隐藏工具（沿用页面原有淡入过渡） */
+  function showSu(id) {
+    const el = document.getElementById(id);
+    if (!el) { return; }
+    el.style.display = 'flex';                   // 覆盖层为 flex 容器（底部对齐居中）
+    el.classList.remove('su-reveal');
+    void el.offsetWidth;                         // 触发重排，使淡入重新播放
+    el.classList.add('su-reveal');
+  }
+  function hideSu(ids) {
+    ids.forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) { el.style.display = 'none'; el.classList.remove('su-reveal'); }
+    });
+  }
+
+  /* ============================================================================
+     七、【视频沉浸全屏】播放时对"容器"请求全屏，视频与覆盖层一起进入全屏
+     —— 关键：全屏的是 videoStage 容器（内含 video + 覆盖层），不是 video 本身，
+        这样播完无需退出全屏，剧情/选项/结尾覆盖层就能直接浮在视频画面上，保持沉浸感。
+     说明：全屏 API 需用户手势触发；这里在 video 的 play 事件里请求，
+           覆盖"自动播放"与"用户点控件播放"两种情况。失败则静默降级为窗口内播放。
+     ============================================================================ */
+  function enterFullscreen() {
+    const stage = document.getElementById('videoStage');
+    if (!stage || document.fullscreenElement) { return; }   // 已全屏则不重复请求
+    try {
+      const req = stage.requestFullscreen || stage.webkitRequestFullscreen || stage.webkitEnterFullscreen;
+      if (req) {
+        const p = req.call(stage);
+        if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+      }
+    } catch (e) { /* 浏览器拦截则忽略，视频仍在窗口内播放 */ }
+  }
+  function exitFullscreen() {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        const p = document.exitFullscreen();
+        if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+      }
+    } catch (e) { /* 已退出或非全屏状态则忽略 */ }
+  }
+
+  /* 绑定视频事件：
+     - play  → 请求全屏（沉浸感）；由用户手势触发时成功率最高
+     - ended → 退出全屏 + 分支推进（见 onVideoEnded） */
+  const vrVideoEl = document.getElementById('vrVideo');
+  vrVideoEl.addEventListener('play', enterFullscreen);
+  vrVideoEl.addEventListener('ended', onVideoEnded);
+
+  /* ============================================================
+     五、弹窗：保存纪念卡仅提示，不做真实下载
+     ============================================================ */
+  const modal = document.getElementById('saveModal');
+  function openModal() { modal.classList.add('show'); }
+  function closeModal() { modal.classList.remove('show'); }
+  document.getElementById('modalOk').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) { closeModal(); } // 点遮罩关闭
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeModal(); } // ESC 关闭
+  });
+
+  /* ---------- 启动初始化 ---------- */
+  initSelects();
+  initVideo();
+</script>
+</body>
+</html>
