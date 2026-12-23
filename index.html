@@ -669,13 +669,22 @@
   function initVideo() {
     const video = document.getElementById('vrVideo');
     const ph = document.getElementById('videoPlaceholder');
+    const phText = document.getElementById('videoPlaceholderText');
     if (!video || !ph) return;
+    // 视频成功加载：隐藏占位层
     video.addEventListener('loadeddata', function () { ph.style.display = 'none'; });
-    video.addEventListener('error', function () { ph.style.display = 'flex'; });
-    const source = document.getElementById('vrSource');
-    if (source) {
-      source.addEventListener('error', function () { ph.style.display = 'flex'; });
+    // 真正加载失败：显示"文件缺失"提示（区分于"加载中"）
+    function showMissing() {
+      ph.style.display = 'flex';
+      if (phText) {
+        const cur = (document.getElementById('vrSource') || {}).getAttribute
+          ? document.getElementById('vrSource').getAttribute('src') : '对应视频';
+        phText.textContent = '视频占位：请将 ' + cur + ' 放在本文件同目录';
+      }
     }
+    video.addEventListener('error', showMissing);
+    const source = document.getElementById('vrSource');
+    if (source) { source.addEventListener('error', showMissing); }
   }
 
   /* ============================================================================
@@ -713,7 +722,7 @@
     const ph = document.getElementById('videoPlaceholder');
     const phText = document.getElementById('videoPlaceholderText');
     if (!video || !source) return;
-    if (phText) { phText.textContent = '视频占位：请将 ' + src + ' 放在本文件同目录'; }
+    if (phText) { phText.textContent = '视频加载中，请稍候…'; }
     if (ph) { ph.style.display = 'flex'; }        // 加载中先显示占位
     source.src = src;
     video.load();
